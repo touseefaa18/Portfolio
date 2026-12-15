@@ -112,6 +112,236 @@
   }
 
   /* ------------------------------------------------------------------------
+     5B. HERO PORTRAIT PARTICLE BREAK & RECOMBINE ON SCROLL
+     ------------------------------------------------------------------------ */
+  const portraitCanvas = document.getElementById('hero-particle-canvas');
+  const portraitImg = document.getElementById('hero-portrait');
+
+  if (portraitCanvas && portraitImg && !prefersReducedMotion) {
+    const pCtx = portraitCanvas.getContext('2d');
+    const sampleImg = new Image();
+    let particles = [];
+    let viewW = 0;
+    let viewH = 0;
+    let dpr = 1;
+    let targetDisperse = 0;
+    let disperse = 0;
+    let isRunning = false;
+    let isReady = false;
+
+    function computeScrollDisperse() {
+      const heroH = heroSection ? heroSection.offsetHeight : window.innerHeight;
+      return Math.max(0, Math.min(1, window.scrollY / (heroH * 0.56)));
+    }
+
+    function buildParticles() {
+      if (!sampleImg.naturalWidth || !sampleImg.naturalHeight) return;
+
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      portraitCanvas.width = Math.floor(viewW * dpr);
+      portraitCanvas.height = Math.floor(viewH * dpr);
+      pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Measure the portrait image without parallax offset for exact alignment
+      const prevTransform = heroParallax ? heroParallax.style.transform : '';
+      if (heroParallax) heroParallax.style.transform = 'none';
+      const rect = portraitImg.getBoundingClientRect();
+      if (heroParallax) heroParallax.style.transform = prevTransform;
+
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const imgAspect = sampleImg.naturalWidth / sampleImg.naturalHeight;
+      const boxAspect = rect.width / rect.height;
+      let drawW;
+      let drawH;
+
+      if (imgAspect > boxAspect) {
+        drawW = rect.width;
+        drawH = rect.width / imgAspect;
+      } else {
+        drawH = rect.height;
+        drawW = rect.height * imgAspect;
+      }
+
+      const drawX = rect.left + (rect.width - drawW) / 2;
+      const drawY = rect.top + window.scrollY;
+
+      const offCanvas = document.createElement('canvas');
+      const offW = Math.max(1, Math.round(drawW));
+      const offH = Math.max(1, Math.round(drawH));
+      offCanvas.width = offW;
+      offCanvas.height = offH;
+      const offCtx = offCanvas.getContext('2d');
+      offCtx.drawImage(sampleImg, 0, 0, offW, offH);
+
+      let pixelData;
+      try {
+        pixelData = offCtx.getImageData(0, 0, offW, offH).data;
+      } catch {
+        return;
+      }
+
+      const step = offW < 340 ? 3 : 4;
+      const maxSpread = Math.min(viewW * 0.72, 680);
+      const nextParticles = [];
+
+      for (let py = 0; py < offH; py += step) {
+        const relY = py / offH;
+        // Match CSS bottom fade mask (42% -> 94%)
+        const maskFade = relY <= 0.42 ? 1 : Math.max(0, 1 - (relY - 0.42) / 0.52);
+        if (maskFade <= 0.04) continue;
+
+        for (let px = 0; px < offW; px += step) {
+          const idx = (py * offW + px) * 4;
+          const alpha = (pixelData[idx + 3] / 255) * maskFade;
+          if (alpha < 0.1) continue;
+
+          const lum = (pixelData[idx] * 0.299 + pixelData[idx + 1] * 0.587 + pixelData[idx + 2] * 0.114) / 255;
+          // Match subtle contrast(1.24) brightness(0.92)
+          const toned = Math.max(0, Math.min(255, Math.round(((lum - 0.5) * 1.24 + 0.5) * 0.92 * 255)));
+
+          const nx = (px / offW - 0.5) * 2;
+          const ny = (relY - 0.42) * 2;
+          const angle = Math.atan2(ny, nx) + (Math.random() - 0.5) * 1.25;
+          const dist = (0.32 + Math.random() * 0.95) * maxSpread;
+
+          const homeX = drawX + px;
+          const homeY = drawY + py;
+          const dx = Math.cos(angle) * dist + nx * 150;
+          const dy = Math.sin(angle) * dist * 0.72 - 36 - Math.random() * 95;
+          const stagger = Math.min(0.28, (1 - relY) * 0.12 + Math.random() * 0.16);
+          const easeRate = 0.09 + Math.random() * 0.08;
+          const size = Math.random() * 1.3 + 1.4;
+
+          nextParticles.push({
+            homeX,
+            homeY,
+            x: homeX,
+            y: homeY - window.scrollY,
+            dx,
+            dy,
+            stagger,
+            easeRate,
+            size,
+            alpha,
+            toned
+          });
+        }
+      }
+
+      particles = nextParticles;
+      isReady = particles.length > 0;
+
+      // Sync initial particle positions if page loaded already scrolled
+      targetDisperse = computeScrollDisperse();
+      disperse = targetDisperse;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const localT = Math.max(0, Math.min(1, (disperse - p.stagger) / (1 - p.stagger)));
+        const eased = 1 - Math.pow(1 - localT, 2.2);
+        p.x = p.homeX + p.dx * eased;
+        p.y = (p.homeY - window.scrollY * (1 - eased * 0.68)) + p.dy * eased;
+      }
+
+      wakeParticleLoop();
+    }
+
+    function renderParticles() {
+      if (!isReady) {
+        isRunning = false;
+        return;
+      }
+
+      targetDisperse = computeScrollDisperse();
+      disperse += (targetDisperse - disperse) * 0.14;
+      if (Math.abs(targetDisperse - disperse) < 0.001) {
+        disperse = targetDisperse;
+      }
+
+      const imgOpacity = Math.max(0, Math.min(1, 1 - disperse * 9));
+      let canvasOpacity = 0;
+      if (disperse > 0.002) {
+        const fadeIn = Math.min(1, disperse * 10);
+        const fadeOut = disperse > 0.78 ? Math.max(0, 1 - (disperse - 0.78) / 0.22) : 1;
+        canvasOpacity = fadeIn * fadeOut;
+      }
+
+      pCtx.clearRect(0, 0, viewW, viewH);
+
+      let maxDelta = 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const localT = Math.max(0, Math.min(1, (disperse - p.stagger) / (1 - p.stagger)));
+        const eased = 1 - Math.pow(1 - localT, 2.2);
+
+        const tx = p.homeX + p.dx * eased;
+        const ty = (p.homeY - window.scrollY * (1 - eased * 0.68)) + p.dy * eased;
+
+        p.x += (tx - p.x) * p.easeRate;
+        p.y += (ty - p.y) * p.easeRate;
+
+        const delta = Math.abs(tx - p.x) + Math.abs(ty - p.y);
+        if (delta > maxDelta) maxDelta = delta;
+
+        if (canvasOpacity > 0.01) {
+          const pAlpha = p.alpha * (1 - eased * 0.22);
+          const curSize = p.size * (1 - eased * 0.22);
+          pCtx.fillStyle = `rgba(${p.toned}, ${p.toned}, ${p.toned}, ${pAlpha})`;
+          pCtx.fillRect(p.x, p.y, curSize, curSize);
+        }
+      }
+
+      const isSettledAtTop = targetDisperse === 0 && disperse < 0.004 && maxDelta < 0.8;
+      const isSettledOffscreen = targetDisperse === 1 && disperse > 0.995 && canvasOpacity <= 0.01;
+
+      if (isSettledAtTop) {
+        portraitImg.style.opacity = '1';
+        portraitCanvas.style.opacity = '0';
+        pCtx.clearRect(0, 0, viewW, viewH);
+        isRunning = false;
+        return;
+      }
+
+      portraitImg.style.opacity = String(imgOpacity);
+      portraitCanvas.style.opacity = String(canvasOpacity);
+
+      if (isSettledOffscreen) {
+        isRunning = false;
+        return;
+      }
+
+      window.requestAnimationFrame(renderParticles);
+    }
+
+    function wakeParticleLoop() {
+      if (!isReady) return;
+      targetDisperse = computeScrollDisperse();
+      if (!isRunning) {
+        isRunning = true;
+        window.requestAnimationFrame(renderParticles);
+      }
+    }
+
+    sampleImg.onload = () => {
+      if (portraitImg.complete) {
+        buildParticles();
+      } else {
+        portraitImg.addEventListener('load', buildParticles, { once: true });
+      }
+    };
+    sampleImg.src = window.PORTRAIT_DATA_URL || portraitImg.src;
+
+    window.addEventListener('scroll', wakeParticleLoop, { passive: true });
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(buildParticles, 140);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      6. SCROLL REVEAL & METRIC COUNTERS
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll('[data-reveal]');
