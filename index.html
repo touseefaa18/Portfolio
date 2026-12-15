@@ -1,150 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MUHAMMAD TOUSEEF KHAN — Software Engineering Student &amp; Front-End Developer</title>
-  <meta name="description" content="Portfolio of Muhammad Touseef Khan — Software Engineering student at Aptech Pakistan and aspiring Front-End Developer skilled in HTML5, CSS3, JavaScript, Bootstrap, jQuery, Git, GitHub, Figma, and SEO fundamentals." />
+  <meta name="description"
+    content="Portfolio of Muhammad Touseef Khan — Software Engineering student at Aptech Pakistan and aspiring Front-End Developer skilled in HTML5, CSS3, JavaScript, Bootstrap, jQuery, Git, GitHub, Figma, and SEO fundamentals." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
-  <!-- Subtle editorial film grain -->
-  <div class="noise-overlay" aria-hidden="true"></div>
-  <canvas id="hero-particle-canvas" class="hero-particle-canvas" aria-hidden="true"></canvas>
+  <!-- Cinematic Black Screen Name Intro -->
+  <div class="intro-screen" id="intro-screen" aria-hidden="true">
+      <div class="intro-aura" id="intro-aura" aria-hidden="true"></div>
+      <canvas id="intro-blast-canvas" class="intro-blast-canvas" aria-hidden="true"></canvas>
+      <div class="intro-name" id="intro-name">
+        <span class="intro-word">MUHAMMAD</span>
+        <span class="intro-word intro-word-accent">TOUSEEF</span>
+        <span class="intro-word">KHAN</span>
+      </div>
+    </div>
 
-  <!-- Top Navigation -->
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a href="#home" class="brand-name" data-magnetic>MUHAMMAD TOUSEEF KHAN</a>
+    <!-- Subtle editorial film grain -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <canvas id="hero-particle-canvas" class="hero-particle-canvas" aria-hidden="true"></canvas>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link is-active" data-section="home">HOME</a></li>
-          <li><a href="#about" class="nav-link" data-section="about">ABOUT</a></li>
-          <li><a href="#skills" class="nav-link" data-section="skills">SKILLS</a></li>
-          <li><a href="#projects" class="nav-link" data-section="projects">PROJECTS</a></li>
-          <li><a href="#play" class="nav-link" data-section="play">PLAY</a></li>
-          <li><a href="#contact" class="nav-link" data-section="contact">CONTACT</a></li>
+    <!-- Top Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand-name" data-magnetic>MUHAMMAD TOUSEEF KHAN</a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link is-active" data-section="home">HOME</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">ABOUT</a></li>
+            <li><a href="#skills" class="nav-link" data-section="skills">SKILLS</a></li>
+            <li><a href="#projects" class="nav-link" data-section="projects">PROJECTS</a></li>
+            <li><a href="#play" class="nav-link" data-section="play">PLAY</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">CONTACT</a></li>
+          </ul>
+        </nav>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link" data-section="home"><span>01</span>HOME</a></li>
+          <li><a href="#about" class="mobile-nav-link" data-section="about"><span>02</span>ABOUT</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-section="skills"><span>03</span>SKILLS</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-section="projects"><span>04</span>PROJECTS</a></li>
+          <li><a href="#play" class="mobile-nav-link" data-section="play"><span>05</span>PLAY</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-section="contact"><span>06</span>CONTACT</a></li>
         </ul>
       </nav>
-
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <nav aria-label="Mobile Navigation">
-      <ul class="mobile-nav-list">
-        <li><a href="#home" class="mobile-nav-link" data-section="home"><span>01</span>HOME</a></li>
-        <li><a href="#about" class="mobile-nav-link" data-section="about"><span>02</span>ABOUT</a></li>
-        <li><a href="#skills" class="mobile-nav-link" data-section="skills"><span>03</span>SKILLS</a></li>
-        <li><a href="#projects" class="mobile-nav-link" data-section="projects"><span>04</span>PROJECTS</a></li>
-        <li><a href="#play" class="mobile-nav-link" data-section="play"><span>05</span>PLAY</a></li>
-        <li><a href="#contact" class="mobile-nav-link" data-section="contact"><span>06</span>CONTACT</a></li>
-      </ul>
-    </nav>
-    <div class="mobile-drawer-footer">
-      <span class="status-pill"><span class="pulse-dot"></span>OPEN TO OPPORTUNITIES</span>
-    </div>
-  </div>
-
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero section" id="home" data-section="home">
-      <div class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></div>
-
-      <div class="hero-stage">
-        <div class="hero-portrait-wrap" id="hero-parallax">
-          <img
-            src="assets/portrait.png"
-            alt="Muhammad Touseef Khan monochrome spotlight portrait"
-            class="hero-portrait"
-            id="hero-portrait"
-          />
-          <div class="hero-portrait-vignette" aria-hidden="true"></div>
-        </div>
-
-        <h1 class="hero-title" aria-label="Portfolio">
-          <span class="hero-title-text" id="hero-title-text">PORTFOLIO</span>
-        </h1>
+      <div class="mobile-drawer-footer">
+        <span class="status-pill"><span class="pulse-dot"></span>OPEN TO OPPORTUNITIES</span>
       </div>
+    </div>
 
-      <div class="hero-bottom">
-        <div class="hero-role">
-          <p class="role-label"><strong>Front-End</strong> <em>Developer</em></p>
-          <p class="role-sub">Software Engineering Student &bull; Karachi, Pakistan</p>
-        </div>
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero section" id="home" data-section="home">
+        <div class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></div>
 
-        <div class="hero-meta">
-          <span class="status-pill">
-            <span class="pulse-dot"></span>
-            <span id="live-status">OPEN TO OPPORTUNITIES</span>
-          </span>
-          <a href="#about" class="scroll-cue" data-magnetic>
-            <span>SCROLL</span>
-            <span class="scroll-line" aria-hidden="true"></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section class="section about-section" id="about" data-section="about">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <span class="section-index">01 / ABOUT</span>
-          <span class="section-kicker">KARACHI, PAKISTAN</span>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-statement" data-reveal>
-            <h2 class="display-heading">
-              Building clean, user-friendly <span class="ice-gradient">web experiences.</span>
-            </h2>
-            <p class="lead-copy">
-              Software Engineering student pursuing a Higher Diploma in Software Engineering at Aptech Pakistan, with foundational knowledge of front-end web development and digital tools. Familiar with HTML, CSS, JavaScript, Bootstrap, jQuery, Git, GitHub, Figma and SEO fundamentals—focused on learning modern technologies and building practical skills through academic and collaborative projects.
-            </p>
-            <div class="about-actions">
-              <a href="#projects" class="btn-primary" data-magnetic>VIEW PROJECTS</a>
-              <button type="button" class="btn-ghost" id="toggle-terminal-btn" data-magnetic>VIEW PROFILE.JSON</button>
-            </div>
+        <div class="hero-stage">
+          <div class="hero-portrait-wrap" id="hero-parallax">
+            <img src="assets/portrait.png" alt="Muhammad Touseef Khan monochrome spotlight portrait"
+              class="hero-portrait" id="hero-portrait" />
+            <div class="hero-portrait-vignette" aria-hidden="true"></div>
           </div>
 
-          <div class="about-panel" data-reveal data-delay="120">
-            <!-- Toggleable Education & Profile Spec Card -->
-            <div class="spec-card" id="spec-card">
-              <div class="spec-card-header">
-                <span class="spec-dots"><i></i><i></i><i></i></span>
-                <span class="spec-filename" id="spec-filename">EDUCATION_PROFILE.SYS</span>
-              </div>
+          <h1 class="hero-title" aria-label="Portfolio">
+            <span class="hero-title-text" id="hero-title-text">PORTFOLIO</span>
+          </h1>
+        </div>
 
-              <div class="spec-metrics" id="spec-metrics-view">
-                <div class="metric-box">
-                  <span class="metric-value metric-value-sm">HDSE</span>
-                  <span class="metric-label">Aptech Pakistan &bull; Jun 2026 &ndash; Present</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-value metric-value-sm">ICS</span>
-                  <span class="metric-label">Nusrat Bhutto Govt. Boys Degree College &bull; Aug 2026 &ndash; Present</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-value metric-value-sm">Grade A</span>
-                  <span class="metric-label">Matriculation &bull; Noble Grammar Secondary School (Apr 2026)</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-value metric-value-sm">3 Languages</span>
-                  <span class="metric-label">English &bull; Urdu &bull; Pashto</span>
-                </div>
-              </div>
+        <div class="hero-bottom">
+          <div class="hero-role">
+            <p class="role-label"><strong>Front-End</strong> <em>Developer</em></p>
+            <p class="role-sub">Software Engineering Student &bull; Karachi, Pakistan</p>
+          </div>
 
-              <pre class="spec-json" id="spec-json-view" hidden><code>{
+          <div class="hero-meta">
+            <span class="status-pill">
+              <span class="pulse-dot"></span>
+              <span id="live-status">OPEN TO OPPORTUNITIES</span>
+            </span>
+            <a href="#about" class="scroll-cue" data-magnetic>
+              <span>SCROLL</span>
+              <span class="scroll-line" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section class="section about-section" id="about" data-section="about">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="section-index">01 / ABOUT</span>
+            <span class="section-kicker">KARACHI, PAKISTAN</span>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-statement" data-reveal>
+              <h2 class="display-heading">
+                Building clean, user-friendly <span class="ice-gradient">web experiences.</span>
+              </h2>
+              <p class="lead-copy">
+                Software Engineering student pursuing a Higher Diploma in Software Engineering at Aptech Pakistan, with
+                foundational knowledge of front-end web development and digital tools. Familiar with HTML, CSS,
+                JavaScript, Bootstrap, jQuery, Git, GitHub, Figma and SEO fundamentals—focused on learning modern
+                technologies and building practical skills through academic and collaborative projects.
+              </p>
+              <div class="about-actions">
+                <a href="#projects" class="btn-primary" data-magnetic>VIEW PROJECTS</a>
+                <button type="button" class="btn-ghost" id="toggle-terminal-btn" data-magnetic>VIEW
+                  PROFILE.JSON</button>
+              </div>
+            </div>
+
+            <div class="about-panel" data-reveal data-delay="120">
+              <!-- Toggleable Education & Profile Spec Card -->
+              <div class="spec-card" id="spec-card">
+                <div class="spec-card-header">
+                  <span class="spec-dots"><i></i><i></i><i></i></span>
+                  <span class="spec-filename" id="spec-filename">EDUCATION_PROFILE.SYS</span>
+                </div>
+
+                <div class="spec-metrics" id="spec-metrics-view">
+                  <div class="metric-box">
+                    <span class="metric-value metric-value-sm">HDSE</span>
+                    <span class="metric-label">Aptech Pakistan &bull; Jun 2026 &ndash; Present</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-value metric-value-sm">ICS</span>
+                    <span class="metric-label">Nusrat Bhutto Govt. Boys Degree College &bull; Aug 2026 &ndash;
+                      Present</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-value metric-value-sm">Grade A</span>
+                    <span class="metric-label">Matriculation &bull; Noble Grammar Secondary School (Apr 2026)</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-value metric-value-sm">3 Languages</span>
+                    <span class="metric-label">English &bull; Urdu &bull; Pashto</span>
+                  </div>
+                </div>
+
+                <pre class="spec-json" id="spec-json-view" hidden><code>{
   "name": "Muhammad Touseef Khan",
   "role": "Software Engineering Student | Aspiring Front-End Developer",
   "location": "Karachi, Pakistan",
@@ -159,324 +177,346 @@
   "skills": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "jQuery", "Git", "GitHub", "Figma", "SEO Fundamentals"],
   "languages": ["English", "Urdu", "Pashto"]
 }</code></pre>
-            </div>
-          </div>
-        </div>
-
-        <!-- Infinite Kinetic Tech Marquee -->
-        <div class="marquee-wrap" data-reveal>
-          <div class="marquee-track">
-            <span>HTML5</span><span class="sep">&diams;</span>
-            <span>CSS3</span><span class="sep">&diams;</span>
-            <span>JAVASCRIPT</span><span class="sep">&diams;</span>
-            <span>BOOTSTRAP</span><span class="sep">&diams;</span>
-            <span>JQUERY</span><span class="sep">&diams;</span>
-            <span>GIT &amp; GITHUB</span><span class="sep">&diams;</span>
-            <span>FIGMA</span><span class="sep">&diams;</span>
-            <span>SEO FUNDAMENTALS</span><span class="sep">&diams;</span>
-            <span>HTML5</span><span class="sep">&diams;</span>
-            <span>CSS3</span><span class="sep">&diams;</span>
-            <span>JAVASCRIPT</span><span class="sep">&diams;</span>
-            <span>BOOTSTRAP</span><span class="sep">&diams;</span>
-            <span>JQUERY</span><span class="sep">&diams;</span>
-            <span>GIT &amp; GITHUB</span><span class="sep">&diams;</span>
-            <span>FIGMA</span><span class="sep">&diams;</span>
-            <span>SEO FUNDAMENTALS</span><span class="sep">&diams;</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS & ACHIEVEMENTS SECTION -->
-    <section class="section services-section" id="skills" data-section="skills">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <span class="section-index">02 / SKILLS &amp; ACHIEVEMENTS</span>
-          <span class="section-kicker">TOOLKIT &amp; MILESTONES</span>
-        </div>
-
-        <h2 class="section-title" data-reveal>Foundations, tools &amp; <span class="muted">academic milestones.</span></h2>
-
-        <div class="services-list" id="services-list">
-          <article class="service-item is-open" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="true">
-              <span class="service-num">01</span>
-              <span class="service-name">Front-End Development</span>
-              <span class="service-tag">HTML5 / CSS3 / JAVASCRIPT</span>
-              <span class="service-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="service-body">
-              <div class="service-body-inner">
-                <p>Building structured, responsive, and user-friendly web pages using semantic HTML5, modern CSS3 layouts, and interactive JavaScript.</p>
-                <ul class="service-deliverables">
-                  <li>HTML5</li>
-                  <li>CSS3</li>
-                  <li>JavaScript</li>
-                </ul>
               </div>
             </div>
-          </article>
+          </div>
 
-          <article class="service-item" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="false">
-              <span class="service-num">02</span>
-              <span class="service-name">Frameworks, Libraries &amp; Design Tools</span>
-              <span class="service-tag">BOOTSTRAP / JQUERY / FIGMA</span>
-              <span class="service-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="service-body">
-              <div class="service-body-inner">
-                <p>Creating responsive grid-based layouts with Bootstrap, streamlined DOM interactions with jQuery, and clean UI layouts in Figma.</p>
-                <ul class="service-deliverables">
-                  <li>Bootstrap</li>
-                  <li>jQuery</li>
-                  <li>Figma</li>
-                </ul>
+          <!-- Infinite Kinetic Tech Marquee -->
+          <div class="marquee-wrap" data-reveal>
+            <div class="marquee-track">
+              <span>HTML5</span><span class="sep">&diams;</span>
+              <span>CSS3</span><span class="sep">&diams;</span>
+              <span>JAVASCRIPT</span><span class="sep">&diams;</span>
+              <span>BOOTSTRAP</span><span class="sep">&diams;</span>
+              <span>JQUERY</span><span class="sep">&diams;</span>
+              <span>GIT &amp; GITHUB</span><span class="sep">&diams;</span>
+              <span>FIGMA</span><span class="sep">&diams;</span>
+              <span>SEO FUNDAMENTALS</span><span class="sep">&diams;</span>
+              <span>HTML5</span><span class="sep">&diams;</span>
+              <span>CSS3</span><span class="sep">&diams;</span>
+              <span>JAVASCRIPT</span><span class="sep">&diams;</span>
+              <span>BOOTSTRAP</span><span class="sep">&diams;</span>
+              <span>JQUERY</span><span class="sep">&diams;</span>
+              <span>GIT &amp; GITHUB</span><span class="sep">&diams;</span>
+              <span>FIGMA</span><span class="sep">&diams;</span>
+              <span>SEO FUNDAMENTALS</span><span class="sep">&diams;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS & ACHIEVEMENTS SECTION -->
+      <section class="section services-section" id="skills" data-section="skills">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="section-index">02 / SKILLS &amp; ACHIEVEMENTS</span>
+            <span class="section-kicker">TOOLKIT &amp; MILESTONES</span>
+          </div>
+
+          <h2 class="section-title" data-reveal>Foundations, tools &amp; <span class="muted">academic milestones.</span>
+          </h2>
+
+          <div class="services-list" id="services-list">
+            <article class="service-item is-open" data-reveal>
+              <button class="service-trigger" type="button" aria-expanded="true">
+                <span class="service-num">01</span>
+                <span class="service-name">Front-End Development</span>
+                <span class="service-tag">HTML5 / CSS3 / JAVASCRIPT</span>
+                <span class="service-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-body">
+                <div class="service-body-inner">
+                  <p>Building structured, responsive, and user-friendly web pages using semantic HTML5, modern CSS3
+                    layouts, and interactive JavaScript.</p>
+                  <ul class="service-deliverables">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-item" data-reveal>
+              <button class="service-trigger" type="button" aria-expanded="false">
+                <span class="service-num">02</span>
+                <span class="service-name">Frameworks, Libraries &amp; Design Tools</span>
+                <span class="service-tag">BOOTSTRAP / JQUERY / FIGMA</span>
+                <span class="service-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-body">
+                <div class="service-body-inner">
+                  <p>Creating responsive grid-based layouts with Bootstrap, streamlined DOM interactions with jQuery,
+                    and clean UI layouts in Figma.</p>
+                  <ul class="service-deliverables">
+                    <li>Bootstrap</li>
+                    <li>jQuery</li>
+                    <li>Figma</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-item" data-reveal>
+              <button class="service-trigger" type="button" aria-expanded="false">
+                <span class="service-num">03</span>
+                <span class="service-name">Version Control, SEO &amp; Productivity</span>
+                <span class="service-tag">GIT / GITHUB / SEO / OFFICE</span>
+                <span class="service-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-body">
+                <div class="service-body-inner">
+                  <p>Managing code repositories and collaborative workflows with Git and GitHub, applying SEO
+                    fundamentals, and working efficiently across Microsoft Office tools.</p>
+                  <ul class="service-deliverables">
+                    <li>Git &amp; GitHub</li>
+                    <li>SEO Fundamentals</li>
+                    <li>Word, Excel, PowerPoint, OneDrive, OneNote</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-item" data-reveal>
+              <button class="service-trigger" type="button" aria-expanded="false">
+                <span class="service-num">04</span>
+                <span class="service-name">Achievements &amp; Soft Skills</span>
+                <span class="service-tag">TECHWIZ 2026 / E-PROJECT / COLLABORATION</span>
+                <span class="service-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-body">
+                <div class="service-body-inner">
+                  <p>Selected project participant in TechWiz 2026 (an Aptech Learning competition) with a Generative AI
+                    project (SkillSprint AI), alongside completing the first-semester Alberto Clocks E-Project.</p>
+                  <ul class="service-deliverables">
+                    <li>Teamwork &amp; Collaboration</li>
+                    <li>Communication</li>
+                    <li>Adaptability</li>
+                    <li>Continuous Learning</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section class="section projects-section" id="projects" data-section="projects">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="section-index">03 / PROJECTS</span>
+            <span class="section-kicker">ACADEMIC &amp; COMPETITION WORK</span>
+          </div>
+
+          <div class="projects-top" data-reveal>
+            <h2 class="section-title">Featured <span class="ice-gradient">Projects</span></h2>
+            <div class="filter-bar" role="tablist" aria-label="Filter projects">
+              <button class="filter-btn is-active" type="button" data-filter="all" role="tab"
+                aria-selected="true">ALL</button>
+              <button class="filter-btn" type="button" data-filter="ai" role="tab" aria-selected="false">GENERATIVE
+                AI</button>
+              <button class="filter-btn" type="button" data-filter="frontend" role="tab"
+                aria-selected="false">FRONT-END</button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid">
+            <article class="project-card" data-category="ai" data-project="skillsprint" data-reveal>
+              <div class="project-glow" aria-hidden="true"></div>
+              <div class="project-top">
+                <span class="project-num">01</span>
+                <span class="project-year">TECHWIZ 2026</span>
+              </div>
+              <h3 class="project-title">SkillSprint AI &mdash; TechWiz 2026 Generative AI Project</h3>
+              <p class="project-desc">A Generative AI-focused project developed as a selected participant for the
+                TechWiz 2026 competition organized by Aptech Learning.</p>
+              <div class="project-tags">
+                <span>Generative AI</span>
+                <span>TechWiz 2026</span>
+                <span>Aptech Learning</span>
+              </div>
+              <div class="project-actions-row">
+                <button class="project-open-btn" type="button" data-open-project="skillsprint">
+                  VIEW DETAILS <span aria-hidden="true">&rarr;</span>
+                </button>
+                <a href="https://github.com/touseefaa18" target="_blank" rel="noopener noreferrer"
+                  class="project-ext-link">
+                  GITHUB &nearr;
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="frontend" data-project="alberto" data-reveal data-delay="80">
+              <div class="project-glow" aria-hidden="true"></div>
+              <div class="project-top">
+                <span class="project-num">02</span>
+                <span class="project-year">FIRST-SEMESTER E-PROJECT</span>
+              </div>
+              <h3 class="project-title">Alberto Clocks &mdash; Watch E-Commerce Website</h3>
+              <p class="project-desc">A watch-themed e-commerce website presenting watch collections and product
+                information, built as a first-semester academic E-Project.</p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>E-Project</span>
+              </div>
+              <div class="project-actions-row">
+                <button class="project-open-btn" type="button" data-open-project="alberto">
+                  VIEW DETAILS <span aria-hidden="true">&rarr;</span>
+                </button>
+                <a href="https://alberto-clock-eight.vercel.app" target="_blank" rel="noopener noreferrer"
+                  class="project-ext-link">
+                  LIVE SITE &nearr;
+                </a>
+                <a href="https://github.com/touseefaa18/Alberto-Clock" target="_blank" rel="noopener noreferrer"
+                  class="project-ext-link">
+                  REPO &nearr;
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAY / INTERACTIVE LAB SECTION -->
+      <section class="section play-section" id="play" data-section="play">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="section-index">04 / PLAY</span>
+            <span class="section-kicker">INTERACTIVE SANDBOX</span>
+          </div>
+
+          <div class="play-header" data-reveal>
+            <div>
+              <h2 class="section-title">Interactive <span class="ice-gradient">Playground</span></h2>
+              <p class="play-sub">Move your cursor across the canvas or switch simulation modes below.</p>
+            </div>
+            <div class="play-modes" role="group" aria-label="Simulation Modes">
+              <button type="button" class="mode-btn is-active" data-mode="neural">01. NEURAL MESH</button>
+              <button type="button" class="mode-btn" data-mode="wave">02. SIGNAL WAVE</button>
+              <button type="button" class="mode-btn" data-mode="matrix">03. KINETIC GRID</button>
+            </div>
+          </div>
+
+          <div class="play-stage" data-reveal>
+            <canvas id="play-canvas" aria-label="Interactive generative canvas playground"></canvas>
+            <div class="play-hud">
+              <div class="hud-readout">
+                <span id="hud-mode-label">MODE: NEURAL MESH</span>
+                <span id="hud-coords">X: 000 &bull; Y: 000</span>
+              </div>
+              <div class="play-controls">
+                <label class="control-item">
+                  <span>ENERGY</span>
+                  <input type="range" id="play-energy" min="1" max="10" value="6" />
+                </label>
+                <button type="button" class="btn-tiny" id="play-accent-btn">ACCENT: CRIMSON</button>
+                <button type="button" class="btn-tiny" id="play-pulse-btn">TRIGGER PULSE</button>
               </div>
             </div>
-          </article>
+          </div>
+        </div>
+      </section>
 
-          <article class="service-item" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="false">
-              <span class="service-num">03</span>
-              <span class="service-name">Version Control, SEO &amp; Productivity</span>
-              <span class="service-tag">GIT / GITHUB / SEO / OFFICE</span>
-              <span class="service-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="service-body">
-              <div class="service-body-inner">
-                <p>Managing code repositories and collaborative workflows with Git and GitHub, applying SEO fundamentals, and working efficiently across Microsoft Office tools.</p>
-                <ul class="service-deliverables">
-                  <li>Git &amp; GitHub</li>
-                  <li>SEO Fundamentals</li>
-                  <li>Word, Excel, PowerPoint, OneDrive, OneNote</li>
-                </ul>
+      <!-- CONTACT SECTION -->
+      <section class="section contact-section" id="contact" data-section="contact">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="section-index">05 / CONTACT</span>
+            <span class="section-kicker">INITIATE TRANSMISSION</span>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-left" data-reveal>
+              <h2 class="contact-headline">
+                LET'S CONNECT &amp; <span class="ice-gradient">BUILD TOGETHER.</span>
+              </h2>
+              <p class="lead-copy">
+                Software Engineering student in Karachi, Pakistan &mdash; open to front-end internships, collaborative
+                academic projects, and entry-level web development opportunities.
+              </p>
+
+              <div class="direct-contact">
+                <button type="button" class="copy-email-btn" data-copy-value="touseef2605d@aptechdn.net" data-magnetic>
+                  <span class="copy-email-label">EMAIL</span>
+                  <span class="copy-email-value">touseef2605d@aptechdn.net</span>
+                  <span class="copy-badge">COPY</span>
+                </button>
+                <button type="button" class="copy-email-btn" data-copy-value="+92 335 9029980" data-magnetic>
+                  <span class="copy-email-label">PHONE</span>
+                  <span class="copy-email-value">+92 335 9029980</span>
+                  <span class="copy-badge">COPY</span>
+                </button>
+              </div>
+
+              <div class="social-row">
+                <a href="https://github.com/touseefaa18" target="_blank" rel="noopener noreferrer" class="social-link"
+                  data-magnetic>GITHUB &nearr;</a>
+                <a href="https://www.linkedin.com/in/muhammad-touseef-khan-5288a0438/" target="_blank"
+                  rel="noopener noreferrer" class="social-link" data-magnetic>LINKEDIN &nearr;</a>
+                <a href="https://www.instagram.com/dev.alucard?bqrl=eHdhaWFpb2JraWlr" target="_blank"
+                  rel="noopener noreferrer" class="social-link" data-magnetic>INSTAGRAM &nearr;</a>
               </div>
             </div>
-          </article>
 
-          <article class="service-item" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="false">
-              <span class="service-num">04</span>
-              <span class="service-name">Achievements &amp; Soft Skills</span>
-              <span class="service-tag">TECHWIZ 2026 / E-PROJECT / COLLABORATION</span>
-              <span class="service-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="service-body">
-              <div class="service-body-inner">
-                <p>Selected project participant in TechWiz 2026 (an Aptech Learning competition) with a Generative AI project (SkillSprint AI), alongside completing the first-semester Alberto Clocks E-Project.</p>
-                <ul class="service-deliverables">
-                  <li>Teamwork &amp; Collaboration</li>
-                  <li>Communication</li>
-                  <li>Adaptability</li>
-                  <li>Continuous Learning</li>
-                </ul>
+            <form class="contact-form" id="contact-form" data-reveal data-delay="100" novalidate>
+              <div class="form-field">
+                <label for="sender-name">NAME</label>
+                <input type="text" id="sender-name" name="name" placeholder="Ada Lovelace" required />
               </div>
-            </div>
-          </article>
+              <div class="form-field">
+                <label for="sender-email">EMAIL</label>
+                <input type="email" id="sender-email" name="email" placeholder="ada@compute.org" required />
+              </div>
+              <div class="form-field">
+                <label for="sender-scope">PROJECT BRIEF</label>
+                <textarea id="sender-scope" name="message" rows="4"
+                  placeholder="Tell me what you're building, timeline, and goals..." required></textarea>
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="btn-primary btn-full" id="submit-btn" data-magnetic>
+                  DISPATCH MESSAGE &rarr;
+                </button>
+                <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">&copy; <span id="current-year">2026</span> MUHAMMAD TOUSEEF KHAN &mdash; KARACHI,
+          PAKISTAN</p>
+        <p class="footer-clock">LOCAL TIME: <span id="local-clock">--:--:--</span></p>
+        <a href="#home" class="back-to-top" data-magnetic>BACK TO TOP &uarr;</a>
+      </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true"
+      aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
+        <span class="modal-kicker" id="modal-kicker">PROJECT DETAILS</span>
+        <h3 class="modal-title" id="modal-title">Project Title</h3>
+        <p class="modal-summary" id="modal-summary"></p>
+        <div class="modal-metrics" id="modal-metrics"></div>
+        <div class="modal-stack" id="modal-stack"></div>
+        <div class="modal-actions">
+          <a href="https://github.com/touseefaa18" target="_blank" rel="noopener noreferrer" class="btn-primary"
+            id="modal-external">VIEW PROJECT &nearr;</a>
+          <a href="#contact" class="btn-ghost" id="modal-cta">GET IN TOUCH</a>
         </div>
       </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section class="section projects-section" id="projects" data-section="projects">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <span class="section-index">03 / PROJECTS</span>
-          <span class="section-kicker">ACADEMIC &amp; COMPETITION WORK</span>
-        </div>
-
-        <div class="projects-top" data-reveal>
-          <h2 class="section-title">Featured <span class="ice-gradient">Projects</span></h2>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects">
-            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">ALL</button>
-            <button class="filter-btn" type="button" data-filter="ai" role="tab" aria-selected="false">GENERATIVE AI</button>
-            <button class="filter-btn" type="button" data-filter="frontend" role="tab" aria-selected="false">FRONT-END</button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
-          <article class="project-card" data-category="ai" data-project="skillsprint" data-reveal>
-            <div class="project-glow" aria-hidden="true"></div>
-            <div class="project-top">
-              <span class="project-num">01</span>
-              <span class="project-year">TECHWIZ 2026</span>
-            </div>
-            <h3 class="project-title">SkillSprint AI &mdash; TechWiz 2026 Generative AI Project</h3>
-            <p class="project-desc">A Generative AI-focused project developed as a selected participant for the TechWiz 2026 competition organized by Aptech Learning.</p>
-            <div class="project-tags">
-              <span>Generative AI</span>
-              <span>TechWiz 2026</span>
-              <span>Aptech Learning</span>
-            </div>
-            <div class="project-actions-row">
-              <button class="project-open-btn" type="button" data-open-project="skillsprint">
-                VIEW DETAILS <span aria-hidden="true">&rarr;</span>
-              </button>
-              <a href="https://github.com/touseefaa18" target="_blank" rel="noopener noreferrer" class="project-ext-link">
-                GITHUB &nearr;
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="frontend" data-project="alberto" data-reveal data-delay="80">
-            <div class="project-glow" aria-hidden="true"></div>
-            <div class="project-top">
-              <span class="project-num">02</span>
-              <span class="project-year">FIRST-SEMESTER E-PROJECT</span>
-            </div>
-            <h3 class="project-title">Alberto Clocks &mdash; Watch E-Commerce Website</h3>
-            <p class="project-desc">A watch-themed e-commerce website presenting watch collections and product information, built as a first-semester academic E-Project.</p>
-            <div class="project-tags">
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>JavaScript</span>
-              <span>E-Project</span>
-            </div>
-            <div class="project-actions-row">
-              <button class="project-open-btn" type="button" data-open-project="alberto">
-                VIEW DETAILS <span aria-hidden="true">&rarr;</span>
-              </button>
-              <a href="https://alberto-clock-eight.vercel.app" target="_blank" rel="noopener noreferrer" class="project-ext-link">
-                LIVE SITE &nearr;
-              </a>
-              <a href="https://github.com/touseefaa18/Alberto-Clock" target="_blank" rel="noopener noreferrer" class="project-ext-link">
-                REPO &nearr;
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLAY / INTERACTIVE LAB SECTION -->
-    <section class="section play-section" id="play" data-section="play">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <span class="section-index">04 / PLAY</span>
-          <span class="section-kicker">INTERACTIVE SANDBOX</span>
-        </div>
-
-        <div class="play-header" data-reveal>
-          <div>
-            <h2 class="section-title">Interactive <span class="ice-gradient">Playground</span></h2>
-            <p class="play-sub">Move your cursor across the canvas or switch simulation modes below.</p>
-          </div>
-          <div class="play-modes" role="group" aria-label="Simulation Modes">
-            <button type="button" class="mode-btn is-active" data-mode="neural">01. NEURAL MESH</button>
-            <button type="button" class="mode-btn" data-mode="wave">02. SIGNAL WAVE</button>
-            <button type="button" class="mode-btn" data-mode="matrix">03. KINETIC GRID</button>
-          </div>
-        </div>
-
-        <div class="play-stage" data-reveal>
-          <canvas id="play-canvas" aria-label="Interactive generative canvas playground"></canvas>
-          <div class="play-hud">
-            <div class="hud-readout">
-              <span id="hud-mode-label">MODE: NEURAL MESH</span>
-              <span id="hud-coords">X: 000 &bull; Y: 000</span>
-            </div>
-            <div class="play-controls">
-              <label class="control-item">
-                <span>ENERGY</span>
-                <input type="range" id="play-energy" min="1" max="10" value="6" />
-              </label>
-              <button type="button" class="btn-tiny" id="play-accent-btn">ACCENT: CRIMSON</button>
-              <button type="button" class="btn-tiny" id="play-pulse-btn">TRIGGER PULSE</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section class="section contact-section" id="contact" data-section="contact">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <span class="section-index">05 / CONTACT</span>
-          <span class="section-kicker">INITIATE TRANSMISSION</span>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-left" data-reveal>
-            <h2 class="contact-headline">
-              LET'S CONNECT &amp; <span class="ice-gradient">BUILD TOGETHER.</span>
-            </h2>
-            <p class="lead-copy">
-              Software Engineering student in Karachi, Pakistan &mdash; open to front-end internships, collaborative academic projects, and entry-level web development opportunities.
-            </p>
-
-            <div class="direct-contact">
-              <button type="button" class="copy-email-btn" data-copy-value="touseef2605d@aptechdn.net" data-magnetic>
-                <span class="copy-email-label">EMAIL</span>
-                <span class="copy-email-value">touseef2605d@aptechdn.net</span>
-                <span class="copy-badge">COPY</span>
-              </button>
-              <button type="button" class="copy-email-btn" data-copy-value="+92 335 9029980" data-magnetic>
-                <span class="copy-email-label">PHONE</span>
-                <span class="copy-email-value">+92 335 9029980</span>
-                <span class="copy-badge">COPY</span>
-              </button>
-            </div>
-
-            <div class="social-row">
-              <a href="https://github.com/touseefaa18" target="_blank" rel="noopener noreferrer" class="social-link" data-magnetic>GITHUB &nearr;</a>
-              <a href="https://www.linkedin.com/in/muhammad-touseef-khan-5288a0438/" target="_blank" rel="noopener noreferrer" class="social-link" data-magnetic>LINKEDIN &nearr;</a>
-              <a href="https://www.instagram.com/dev.alucard?bqrl=eHdhaWFpb2JraWlr" target="_blank" rel="noopener noreferrer" class="social-link" data-magnetic>INSTAGRAM &nearr;</a>
-            </div>
-          </div>
-
-          <form class="contact-form" id="contact-form" data-reveal data-delay="100" novalidate>
-            <div class="form-field">
-              <label for="sender-name">NAME</label>
-              <input type="text" id="sender-name" name="name" placeholder="Ada Lovelace" required />
-            </div>
-            <div class="form-field">
-              <label for="sender-email">EMAIL</label>
-              <input type="email" id="sender-email" name="email" placeholder="ada@compute.org" required />
-            </div>
-            <div class="form-field">
-              <label for="sender-scope">PROJECT BRIEF</label>
-              <textarea id="sender-scope" name="message" rows="4" placeholder="Tell me what you're building, timeline, and goals..." required></textarea>
-            </div>
-            <div class="form-footer">
-              <button type="submit" class="btn-primary btn-full" id="submit-btn" data-magnetic>
-                DISPATCH MESSAGE &rarr;
-              </button>
-              <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Minimalist Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">&copy; <span id="current-year">2026</span> MUHAMMAD TOUSEEF KHAN &mdash; KARACHI, PAKISTAN</p>
-      <p class="footer-clock">LOCAL TIME: <span id="local-clock">--:--:--</span></p>
-      <a href="#home" class="back-to-top" data-magnetic>BACK TO TOP &uarr;</a>
     </div>
-  </footer>
 
-  <!-- Project Details Modal -->
-  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
-      <span class="modal-kicker" id="modal-kicker">PROJECT DETAILS</span>
-      <h3 class="modal-title" id="modal-title">Project Title</h3>
-      <p class="modal-summary" id="modal-summary"></p>
-      <div class="modal-metrics" id="modal-metrics"></div>
-      <div class="modal-stack" id="modal-stack"></div>
-      <div class="modal-actions">
-        <a href="https://github.com/touseefaa18" target="_blank" rel="noopener noreferrer" class="btn-primary" id="modal-external">VIEW PROJECT &nearr;</a>
-        <a href="#contact" class="btn-ghost" id="modal-cta">GET IN TOUCH</a>
-      </div>
-    </div>
-  </div>
-
-  <script src="assets/portrait-data.js"></script>
-  <script src="script.js"></script>
+    <script src="assets/portrait-data.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>

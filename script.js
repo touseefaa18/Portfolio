@@ -4,6 +4,205 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
+     0. CINEMATIC BLACK SCREEN LETTER-BY-LETTER NAME & PARTICLE BLAST INTRO
+     ------------------------------------------------------------------------ */
+  const introScreen = document.getElementById('intro-screen');
+  const introName = document.getElementById('intro-name');
+  const introAura = document.getElementById('intro-aura');
+  const introCanvas = document.getElementById('intro-blast-canvas');
+
+  if (introScreen) {
+    if (prefersReducedMotion) {
+      introScreen.classList.add('is-done');
+    } else {
+      document.documentElement.classList.add('is-locked');
+      document.body.classList.add('is-locked');
+
+      // Split words into individual staggered letter spans
+      let charIndex = 0;
+      if (introName) {
+        introName.querySelectorAll('.intro-word').forEach((wordEl) => {
+          const text = wordEl.textContent.trim();
+          wordEl.textContent = '';
+          for (const ch of text) {
+            const span = document.createElement('span');
+            span.className = 'intro-char';
+            span.textContent = ch;
+            span.style.setProperty('--cd', `${(charIndex * 0.052).toFixed(3)}s`);
+            wordEl.appendChild(span);
+            charIndex += 1;
+          }
+        });
+      }
+
+      let introBlasted = false;
+      let introDismissed = false;
+      let blastRaf = 0;
+
+      const dismissIntro = () => {
+        if (introDismissed) return;
+        introDismissed = true;
+        introScreen.classList.add('is-leaving');
+        document.documentElement.classList.remove('is-locked');
+        document.body.classList.remove('is-locked');
+        window.setTimeout(() => {
+          if (blastRaf) window.cancelAnimationFrame(blastRaf);
+          introScreen.classList.add('is-done');
+        }, 850);
+      };
+
+      const triggerBlast = () => {
+        if (introBlasted || introDismissed) return;
+        introBlasted = true;
+
+        if (!introCanvas || !introName) {
+          dismissIntro();
+          return;
+        }
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        introCanvas.width = Math.floor(w * dpr);
+        introCanvas.height = Math.floor(h * dpr);
+
+        const bCtx = introCanvas.getContext('2d');
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Offscreen canvas to sample exact rendered character pixels
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const oCtx = off.getContext('2d');
+
+        const nameStyle = window.getComputedStyle(introName);
+        oCtx.font = `${nameStyle.fontWeight} ${nameStyle.fontSize} ${nameStyle.fontFamily}`;
+        oCtx.textAlign = 'center';
+        oCtx.textBaseline = 'middle';
+        oCtx.fillStyle = '#ffffff';
+
+        const chars = introName.querySelectorAll('.intro-char');
+        let minX = w;
+        let maxX = 0;
+        let minY = h;
+        let maxY = 0;
+
+        chars.forEach((chEl) => {
+          const r = chEl.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) return;
+          minX = Math.min(minX, r.left);
+          maxX = Math.max(maxX, r.right);
+          minY = Math.min(minY, r.top);
+          maxY = Math.max(maxY, r.bottom);
+          oCtx.fillText(chEl.textContent, r.left + r.width / 2, r.top + r.height * 0.53);
+        });
+
+        const cx = (minX + maxX) / 2 || w / 2;
+        const cy = (minY + maxY) / 2 || h / 2;
+        const pad = 12;
+        const sx = Math.max(0, Math.floor(minX - pad));
+        const sy = Math.max(0, Math.floor(minY - pad));
+        const sw = Math.min(w - sx, Math.ceil(maxX - minX + pad * 2));
+        const sh = Math.min(h - sy, Math.ceil(maxY - minY + pad * 2));
+
+        const blastParticles = [];
+        if (sw > 0 && sh > 0) {
+          const data = oCtx.getImageData(sx, sy, sw, sh).data;
+          const step = w < 640 ? 2 : 3;
+          const maxR = Math.max(120, Math.hypot(sw / 2, sh / 2));
+
+          for (let py = 0; py < sh; py += step) {
+            for (let px = 0; px < sw; px += step) {
+              const a = data[(py * sw + px) * 4 + 3];
+              if (a < 90) continue;
+
+              const worldX = sx + px;
+              const worldY = sy + py;
+              const dx = worldX - cx;
+              const dy = worldY - cy;
+              const distRatio = Math.min(1, Math.hypot(dx, dy) / maxR);
+              const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.85;
+              const speed = (3.4 + Math.random() * 14.5) * (0.65 + distRatio * 0.95);
+              const isCrimsonSpark = Math.random() < 0.14;
+
+              blastParticles.push({
+                x: worldX,
+                y: worldY,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - Math.random() * 1.6,
+                drag: 0.955 + Math.random() * 0.022,
+                gravity: 0.04 + Math.random() * 0.06,
+                size: Math.random() * 1.9 + 1.1,
+                alpha: 0.9 + Math.random() * 0.1,
+                decay: 0.011 + Math.random() * 0.014,
+                color: isCrimsonSpark ? '255, 72, 72' : (Math.random() < 0.55 ? '255, 255, 255' : '205, 224, 248')
+              });
+            }
+          }
+        }
+
+        // Hide solid letters and flash aura simultaneously
+        introName.classList.add('is-blasted');
+        if (introAura) introAura.classList.add('is-flash');
+
+        const drawBlast = () => {
+          bCtx.clearRect(0, 0, w, h);
+          let alive = 0;
+          for (let i = 0; i < blastParticles.length; i++) {
+            const p = blastParticles[i];
+            if (p.alpha <= 0.01) continue;
+            alive += 1;
+            p.vx *= p.drag;
+            p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= p.decay;
+
+            if (p.alpha > 0.01) {
+              bCtx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+              bCtx.fillRect(p.x, p.y, p.size, p.size);
+            }
+          }
+
+          if (alive > 0 && !introDismissed) {
+            blastRaf = window.requestAnimationFrame(drawBlast);
+          } else if (alive > 0) {
+            // Keep scattering gently while curtain fades out
+            blastRaf = window.requestAnimationFrame(drawBlast);
+          }
+        };
+
+        blastRaf = window.requestAnimationFrame(drawBlast);
+        window.setTimeout(dismissIntro, 760);
+      };
+
+      // Wait until last letter finishes typing + ~0.65s glow hold, then blast
+      const letterTotalMs = Math.max(1200, charIndex * 52 + 820);
+      const scheduleBlast = () => {
+        window.setTimeout(triggerBlast, letterTotalMs);
+      };
+
+      if (document.readyState === 'complete') {
+        scheduleBlast();
+      } else {
+        window.addEventListener('load', scheduleBlast, { once: true });
+      }
+
+      introScreen.addEventListener('click', () => {
+        if (!introBlasted) triggerBlast();
+        else dismissIntro();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!introDismissed && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+          if (!introBlasted) triggerBlast();
+          else dismissIntro();
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      1. MAGNETIC INTERACTION FOR CONTROLS
      ------------------------------------------------------------------------ */
   const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
